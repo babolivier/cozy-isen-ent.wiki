@@ -23,3 +23,12 @@ For most request, you can deduce the response's content based on the HTTP status
     + A `200` status code, with a JSON object as content, if the request succeeded. The `url` member contains the authorized URL to the service.
     + A `400` status code, with a JSON object as content, if the requested service is unknown. The `service` member will contain the `pageid` argument, and the `error` member will contain the full error string.
     + A `401` status code, with a JSON object as content, if no user is logged in. The `service` member will contain the `pageid` argument, and the `error` member will contain the full error string.
+
+#### email
+
+* A `GET` request on this route will ask the server if the automatic import of the e-mail account is activated in the configuration (see the application's README.md). The response to this request will be:
+    + A `200` status code, with a JSON object as content, if the feature is active. The `active` member is a boolean set to `true`.
+    + A `418` status code, with a JSON object as content, if the feature is disabled. The `active` member is a boolean set to `false`.
+* A `PUT` request on this route will ask the server to create an e-mail account in cozydb with the parameters set in the configuration file. The request must contain two parameters in its body: `username` which will contain the CAS username, and `password` which will contain the CAS password. The validity of these parameters won't be tested as this request is supposed to be made after a successful `POST` on `login`. The response to this request will be:
+    + A `200` status code, with a JSON object as content, if the e-mail account has been created without any problem. The `created` member is a boolean set to `true`.
+    + A `304` status code, with a JSON object as content, if the e-mail account already exists (see the [related documentation](https://github.com/babolivier/cozy-isen-ent/blob/development/server/models/account.coffee#L141) for more informations). The `created` member is a boolean set to `false`.
