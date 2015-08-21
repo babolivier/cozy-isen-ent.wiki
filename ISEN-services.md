@@ -9,4 +9,13 @@ Here are the ISEN-related services that are currently available within the app (
 * **WebAurion** - `Aurion`: Education tool with school grades, planning, internships...
 * **Trombinoscope**: A trombinoscope of all the students.
 * **Evaluation des enseignements**: A place for student to give feedback on courses.
-* **Mes cours** - `moodle`: 
+* **Mes cours** - `moodle`: Courses subscriptions on moodle.
+* **Plateforme d'enseignement** - `moodle`: A tool for students to download courses materials and to upload projects source code (among other uses).
+* **Tests automatiques**: Unit testing platform.
+* **Bibliothèque** - `PMB`: A tool to find books in the school's library.
+* **Abonnement agenda**: Guidelines on how to import a courses planning as a calendar.
+* **Agenda**: An overview of the student's planning.
+* **Mes documents** - `phpWebFTP`: A FTP web client.
+* **Partage de fichier** - `FileZ`: A file hosting platform.
+
+
