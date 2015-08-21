@@ -48,21 +48,28 @@ For most request, you can deduce the response's content based on the HTTP status
 * A `GET` request on this route will ask for the "default" service. The default service is the one displayed once the user is logged in, and at each start of the application while its credentials are still in the database. The response to this request will be:
     + A `200` status code, with a text content, if everything went well. The content will be the service's slug, which defined in the `defaultService` field.
 
-#### contacts
+#### isAdminContactActive
 
-* A `GET` request on this route will ask the server to retrieve contacts from a vCard file. The file must be downloaded from a [Horde](http://www.horde.org/) instance, as set in the [configuration file](https://github.com/babolivier/cozy-isen-ent/tree/development#contact-configuration). The response to this request will be:
-    + A `202` status code, with a JSON object as content, if the server successfully retrieved the vCard file and started importing the contacts in CozyDB.
-
-#### isContactActive
-
-* A `GET` request on this route will ask the server if the contact importation feature is enabled in the [configuration file](https://github.com/babolivier/cozy-isen-ent/tree/development#contact-configuration). The response to this request will be:
+* A `GET` request on this route will ask the server if the administration contact importation feature is enabled in the [configuration file](https://github.com/babolivier/cozy-isen-ent/tree/development#contact-configuration). The response to this request will be:
     + A `200` status code, with a JSON object as content, if the feature is enabled. The `status` member will be set to `true`.
     + A `418` status code, with a JSON object as content, if the feature is disabled. The `status` member will be set to `false`
 
-#### contactImportStatus
+#### contactsAdmin
+
+* A `PUT` request on this route will ask the server to retrieve administration contacts from a vCard file. The file must be downloaded from a [Horde](http://www.horde.org/) instance, as set in the [configuration file](https://github.com/babolivier/cozy-isen-ent/tree/development#contact-configuration). The response to this request will be:
+    + A `202` status code, with a JSON object as content, if the server successfully retrieved the vCard file and started importing the contacts in CozyDB.
+    + A `500` status code if an error occured, with a JSON object as content, describing the error.
 
 * A `GET` request to this route will ask the server for the state of the contact import. The response to this request will be:
     + A `200` status code, with a JSON object as content, if the importation is still processing.
     + A `202` status code, with a JSON object as content, if the importation succeeded.
 
 In both cases, the JSON object returned will contain the import's status (the nomber of contacts processed, the total number of contacts to process, the number of contacts not affected by the operation, the number of contacts which couldn't be imported, and the number of contacts which were successfully imported).
+
+#### changePassword
+* A `POST` request on this route will ask the server to change the password. The response to this request will be:
+    + A `200` status code, with a JSON object as content, if password changed succesfully.
+    + A `500` status code, with a JSON object describing the error.
+
+#### trombino/active
+* A `GET`
