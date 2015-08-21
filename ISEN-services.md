@@ -18,4 +18,6 @@ Here are the ISEN-related services that are currently available within the app (
 * **Mes documents** - `phpWebFTP`: A FTP web client.
 * **Partage de fichier** - `FileZ`: A file hosting platform.
 
+### Additonal information
 
+We first planned on having the whole school intranet accessible as a service. However, this would require the CAS session to be managed client-side (more info [here](https://github.com/babolivier/cozy-isen-ent/wiki/Basic-CAS-documentation#requesting-a-service)), which is not the case. The result was that the intranet was displayed authenticated but the services within them weren't.
