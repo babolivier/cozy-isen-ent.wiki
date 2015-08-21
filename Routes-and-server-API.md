@@ -19,7 +19,7 @@ For most request, you can deduce the response's content based on the HTTP status
 
 #### authUrl/:pageid
 
-* A `GET` request on this route will request an authorized URL to the service `pageid` (see the quick documentation about CAS in the related wiki page). The response to this request will be:
+* A `GET` request on this route will request an authorized URL to the service `pageid` (see the quick documentation about CAS in the [related wiki page](https://github.com/babolivier/cozy-isen-ent/wiki/Basic-CAS-documentation)). The response to this request will be:
     + A `200` status code, with a JSON object as content, if the request succeeded. The `url` member contains the authorized URL to the service.
     + A `400` status code, with a JSON object as content, if the requested service is unknown. The `service` member will contain the `pageid` argument, and the `error` member will contain the full error string.
     + A `401` status code, with a JSON object as content, if no user is logged in. The `service` member will contain the `pageid` argument, and the `error` member will contain the full error string.
