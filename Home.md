@@ -6,3 +6,4 @@ Here are the existing pages:
 
 * [Routes and server API](https://github.com/babolivier/cozy-isen-ent/wiki/Routes-and-server-API)
 * [Basic CAS documentation](https://github.com/babolivier/cozy-isen-ent/wiki/Basic-CAS-documentation)
+* [ISEN services](https://github.com/babolivier/cozy-isen-ent/wiki/ISEN-services)
