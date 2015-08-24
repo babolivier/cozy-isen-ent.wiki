@@ -29,7 +29,7 @@ For most request, you can deduce the response's content based on the HTTP status
 * A `GET` request on this route will ask the server if the automatic import of the e-mail account is activated in the configuration (see the application's README.md). The response to this request will be:
     + A `200` status code, with a JSON object as content, if the feature is active. The `active` member is a boolean set to `true`.
     + A `418` status code, with a JSON object as content, if the feature is disabled. The `active` member is a boolean set to `false`.
-* A `PUT` request on this route will ask the server to create an e-mail account in cozydb with the parameters set in the configuration file. The request must contain two parameters in its body: `username` which will contain the CAS username, and `password` which will contain the CAS password. The validity of these parameters won't be tested as this request is supposed to be made after a successful `POST` on `login`. The response to this request will be:
+* A `PUT` request on this route will ask the server to create an e-mail account in cozydb with the parameters set in the configuration file. The response to this request will be:
     + A `200` status code, with a JSON object as content, if the e-mail account has been created without any problem. The `created` member is a boolean set to `true`.
     + A `304` status code, with a JSON object as content, if the e-mail account already exists (see the [related documentation](https://github.com/babolivier/cozy-isen-ent/blob/development/server/models/account.coffee#L141) for more informations). The `created` member is a boolean set to `false`.
 
@@ -68,9 +68,15 @@ In both cases, the JSON object returned will contain the import's status (the no
 
 #### changePassword
 
-* A `POST` request on this route will ask the server to change the password. The response to this request will be:
+* A `POST` request on this route will ask the server to change the password. The request must contain two parameters in its body: `oldpassword`, which will be the user's current password, and `newpassword` which will be its new password. The response to this request will be:
     + A `200` status code, with a JSON object as content, if password changed succesfully.
     + A `500` status code, with a JSON object describing the error.
+
+#### trombino/status
+
+* A `GET` request will ask the server the group currently processing (see the [related model](https://github.com/babolivier/cozy-isen-ent/blob/development/server/models/trombino.coffee) for further information). The request to this request will be:
+    + A `200` status code, with a JSON object as content, if the retrieval is still processing.
+    + A `201` status code, with a JSON object as content, if the retrieval succeeded. The client must then keep requesting `GET trombino/import` to get the progress status of the second part of the students importation as Cozy contacts.
 
 #### trombino/active
 
@@ -80,12 +86,12 @@ In both cases, the JSON object returned will contain the import's status (the no
 
 #### trombino/import
 
-* A `PUT` request on this route will ask the server to retrieve students contacts. The response to this request will be:
-    + A `202` status code, with a JSON object as content, if the server successfully retrieved the data.
+* A `PUT` request on this route will ask the server to start retrieving students contacts from ISEN's trombinoscope. The response to this request will be:
+    + A `202` status code, with a JSON object as content, if the server successfully started retrieving the data.
     + A `500` status code if an error occured, with a JSON object as content, describing the error.
 
 * A `GET` request to this route will ask the server for the state of the contact import. The response to this request will be:
     + A `200` status code, with a JSON object as content, if the importation is still processing.
-    + A `202` status code, with a JSON object as content, if the importation succeeded.
+    + A `201` status code, with a JSON object as content, if the importation succeeded.
 
-In both cases, the JSON object returned will contain the import's status (the nomber of contacts processed, the total number of contacts to process, the number of contacts not affected by the operation, the number of contacts which couldn't be imported, and the number of contacts which were successfully imported).
+**Concerning `GET /trombino/import`**: In both cases, the JSON object returned will contain the import's status (the nomber of contacts processed, the total number of contacts to process, the number of contacts not affected by the operation, the number of contacts which couldn't be imported, and the number of contacts which were successfully imported).
